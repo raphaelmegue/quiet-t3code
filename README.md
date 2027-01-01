@@ -94,6 +94,7 @@ Each tag has the number of the T3 Code version it was tested with: `v0.1.18`. A 
 | `build.sh` | Assembles the interface, tests it, replaces `dist/` |
 | `save.sh` | Rewrites `quiet/quiet.patch` from `src/` |
 | `watch.sh` | Starts the routines when T3 Code has a new version |
+| `check-private.sh` | Refuses a push that holds private text |
 | `quiet/` | Quiet: code, sidebar included, theme, translations and licenses |
 | `ROUTINE.md` | What the first routine does: rebuild |
 | `ADAPT.md` | What the second routine does: adapt Quiet |

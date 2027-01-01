@@ -9,6 +9,7 @@
 /quiet.theme.previous.json
 # Your own settings
 /local.env
+/private.txt
 # Made by watch.sh
 /.webhook
 /.webhook-adapt

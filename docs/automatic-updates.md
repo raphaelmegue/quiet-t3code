@@ -70,6 +70,8 @@ Without T3 Connect, the agent doesn't see the URLs and asks you to copy them. To
 
 `watch.sh link` is what makes the folder your own copy: without it, the first routine never commits or pushes.
 
+Before each push, the routines run `./check-private.sh`. It looks for your home folder, name, email and webhook URLs. Add your own words, such as client or project names, to a `private.txt` file, one per line: Git ignores it.
+
 ## Keep the webhook URLs secret
 
 Anyone who has one and can reach T3 Code can start the agent on your Mac. They can't change its prompt.
