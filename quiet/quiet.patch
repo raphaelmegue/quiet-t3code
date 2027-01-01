@@ -9744,7 +9744,7 @@ index cd148954a782128c8ffbd52d71cedef0a0a4299e..07c5071ab9fcdb8ba20373691fea32b1
        // Tool updates rebuild entries; preserve frames for unchanged pages.
        const bh = b as typeof a;
 diff --git a/apps/web/src/components/chat/MessagesTimeline.tsx b/apps/web/src/components/chat/MessagesTimeline.tsx
-index 8d2ee4c0899d013ae45ede4f886073b02813e5f3..cc5f21d64534034f57ca9edb78deb0b0f95a1134 100644
+index 8d2ee4c0899d013ae45ede4f886073b02813e5f3..64974b4d3e87205988f3a6f3dde87057efee66cf 100644
 --- a/apps/web/src/components/chat/MessagesTimeline.tsx
 +++ b/apps/web/src/components/chat/MessagesTimeline.tsx
 @@ -90,7 +90,6 @@ import {
@@ -9953,7 +9953,7 @@ index 8d2ee4c0899d013ae45ede4f886073b02813e5f3..cc5f21d64534034f57ca9edb78deb0b0
 -          <Chevron className="size-3.5 shrink-0" />
 +          <ChevronRightIcon
 +            className={cn(
-+              "size-3.5 shrink-0 transition-transform duration-200 motion-reduce:transition-none",
++              "size-3.5 shrink-0 transition-transform duration-150 motion-reduce:transition-none",
 +              row.expanded && "rotate-90",
 +            )}
 +          />
@@ -15269,7 +15269,7 @@ index 130b149b606d54edaacedf60d02b1b64e37a9e6e..ddbb5bbd8339d3901491406c418f0a78
              <V2ItemInspector
                projectedItem={workEntry.projectedItem}
 diff --git a/apps/web/src/components/chat/TimelineWorkGroupRows.tsx b/apps/web/src/components/chat/TimelineWorkGroupRows.tsx
-index d3f2bbd0e1a5fccd3ffbe70e1a0d187c934f7fe4..19aef0a4729772d98fea1898e43f94746361a635 100644
+index d3f2bbd0e1a5fccd3ffbe70e1a0d187c934f7fe4..927df5d03697a8a4f9b78589209207acc9ee4198 100644
 --- a/apps/web/src/components/chat/TimelineWorkGroupRows.tsx
 +++ b/apps/web/src/components/chat/TimelineWorkGroupRows.tsx
 @@ -25,7 +25,7 @@ import { workEntryDisplayIndicatesToolFailure } from "../../session-logic";
@@ -15305,7 +15305,7 @@ index d3f2bbd0e1a5fccd3ffbe70e1a0d187c934f7fe4..19aef0a4729772d98fea1898e43f9474
 -      <Chevron className="size-3.5 shrink-0" />
 +      <ChevronRightIcon
 +        className={cn(
-+          "size-3.5 shrink-0 transition-transform duration-200 motion-reduce:transition-none",
++          "size-3.5 shrink-0 transition-transform duration-150 motion-reduce:transition-none",
 +          expanded && "rotate-90",
 +        )}
 +      />
@@ -20439,10 +20439,10 @@ index 0000000000000000000000000000000000000000..094fc8d941bd0b79542f20214fb133a0
 +});
 diff --git a/apps/web/src/components/quiet/spring.ts b/apps/web/src/components/quiet/spring.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..be7eb058eb73e861591637072bfd999fc7951494
+index 0000000000000000000000000000000000000000..baede7a4ca2dde072fe4c4f56659666e024e4f63
 --- /dev/null
 +++ b/apps/web/src/components/quiet/spring.ts
-@@ -0,0 +1,118 @@
+@@ -0,0 +1,120 @@
 +import { TIMELINE_OMEGA, catchUp } from "./smoothFollow";
 +
 +/** Distance to the final place (px, positive below) and speed (px/s). */
@@ -20458,6 +20458,8 @@ index 0000000000000000000000000000000000000000..be7eb058eb73e861591637072bfd999f
 +/** The first message of a conversation: a long path, rarely seen. */
 +export const HOME_OMEGA = 10.5;
 +export { TIMELINE_OMEGA };
++/** What you unfold or fold yourself: in place in a fifth of a second. */
++export const FOLD_OMEGA = 30;
 +const OMEGA_MIN = 9;
 +const OMEGA_MAX = 30;
 +const MAX_VELOCITY = 2_200;
@@ -21031,10 +21033,10 @@ index 0000000000000000000000000000000000000000..8b6462c28a9d0ab57dbaad7d66adefde
 +}
 diff --git a/apps/web/src/components/quiet/timelineMotion.browser.test.ts b/apps/web/src/components/quiet/timelineMotion.browser.test.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..a767ae746084cc162ee32ee95a936df3debdc800
+index 0000000000000000000000000000000000000000..0bb8d7e17deb20ee717815275d2d456231f9f9b8
 --- /dev/null
 +++ b/apps/web/src/components/quiet/timelineMotion.browser.test.ts
-@@ -0,0 +1,302 @@
+@@ -0,0 +1,320 @@
 +import { describe, expect, it } from "vite-plus/test";
 +
 +import { animateTimeline, type TimelineState, fadeArrivals } from "./timelineMotion";
@@ -21093,6 +21095,24 @@ index 0000000000000000000000000000000000000000..a767ae746084cc162ee32ee95a936df3
 +    const top =
 +      timeline.second.getBoundingClientRect().top - timeline.scroller.getBoundingClientRect().top;
 +    expect(Math.round(top)).toBe(30);
++  });
++
++  it("moves faster what you unfold yourself", async () => {
++    const glideAfter = async (press: boolean) => {
++      const arrivals = new Map([["x", Number.POSITIVE_INFINITY]]);
++      using timeline = mount(() => ({ animated: true, ids: new Set(["a", "x", "b"]), arrivals }));
++      const fold = document.createElement("button");
++      fold.ariaExpanded = "false";
++      timeline.first.firstElementChild!.append(fold);
++      await afterRender();
++      if (press) fold.click();
++      timeline.scroller.append(row("x", 30));
++      timeline.second.style.top = "220px";
++      await afterRender();
++      return Number(timeline.second.getAnimations()[0]!.effect!.getComputedTiming().duration);
++    };
++    expect(await glideAfter(true)).toBeLessThan(320);
++    expect(await glideAfter(false)).toBeGreaterThan(500);
 +  });
 +
 +  it("brings a sent message out from behind the composer, with the reply after it", async () => {
@@ -21411,10 +21431,10 @@ index 0000000000000000000000000000000000000000..43504520cab4ebb99cdefeef185a0002
 +}
 diff --git a/apps/web/src/components/quiet/timelineMotion.ts b/apps/web/src/components/quiet/timelineMotion.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..149f2aff76eda37510a2ee449d650a75d34aadc8
+index 0000000000000000000000000000000000000000..31a8cd8655fc8ac48b2f07886863f8cd7afd1892
 --- /dev/null
 +++ b/apps/web/src/components/quiet/timelineMotion.ts
-@@ -0,0 +1,551 @@
+@@ -0,0 +1,566 @@
 +import { visibleShift } from "./timelineMotion.logic";
 +import { followSmoothly } from "./smoothFollow";
 +import { createReveal } from "./textReveal";
@@ -21422,6 +21442,7 @@ index 0000000000000000000000000000000000000000..149f2aff76eda37510a2ee449d650a75
 +import {
 +  type Momentum,
 +  currentMomentum,
++  FOLD_OMEGA,
 +  glideTo,
 +  holdStill,
 +  SEND_OMEGA,
@@ -21434,6 +21455,9 @@ index 0000000000000000000000000000000000000000..149f2aff76eda37510a2ee449d650a75
 +const REPLY_FADE_MS = 240;
 +const ROW_FADE_MS = 180;
 +const EXIT_DURATION_MS = 100;
++/** After a press on a fold, the rows it moves answer faster. */
++const FOLD_MS = 400;
++const FOLD_FADE_MS = 100;
 +const RISE_PX = 6;
 +/** The space opens before the block shows in it, within a row. */
 +const INSERT_DELAY_MS = 120;
@@ -21511,6 +21535,7 @@ index 0000000000000000000000000000000000000000..149f2aff76eda37510a2ee449d650a75
 +  let scrollOffset = scroller.scrollTop;
 +  let contentHeight = scroller.scrollHeight;
 +  let lastFoldAt = Number.NEGATIVE_INFINITY;
++  let pressedFoldAt = Number.NEGATIVE_INFINITY;
 +  let delayedRead: ReturnType<typeof setTimeout> | undefined;
 +  let stale = false;
 +  /** The last message sent: while it rises, everything that moves follows its spring. */
@@ -21636,6 +21661,9 @@ index 0000000000000000000000000000000000000000..149f2aff76eda37510a2ee449d650a75
 +    const currentHeight = scroller.scrollHeight;
 +    const viewHeight = scroller.clientHeight;
 +    const now = performance.now();
++    const folding = now - pressedFoldAt < FOLD_MS;
++    const rowFade = folding ? FOLD_FADE_MS : ROW_FADE_MS;
++    const replaceDelay = folding ? 0 : REPLACE_DELAY_MS;
 +    const recentlyArrived = (key: string) => {
 +      const arrival = state.arrivals.get(key);
 +      return arrival !== undefined && now - arrival < MOUNT_DELAY_MS;
@@ -21735,7 +21763,7 @@ index 0000000000000000000000000000000000000000..149f2aff76eda37510a2ee449d650a75
 +          mover: successor.mover,
 +          from: offsetBy(currentMomentum(before.mover), initial),
 +        });
-+        fadeIn(successor.mover, 0, ROW_FADE_MS, opacity);
++        fadeIn(successor.mover, 0, rowFade, opacity);
 +        resumed.add(before.content);
 +        continue;
 +      }
@@ -21744,13 +21772,13 @@ index 0000000000000000000000000000000000000000..149f2aff76eda37510a2ee449d650a75
 +          mover: after.mover,
 +          from: offsetBy(currentMomentum(before.mover), before.top - after.top),
 +        });
-+        fadeIn(after.mover, 0, ROW_FADE_MS, opacity);
++        fadeIn(after.mover, 0, rowFade, opacity);
 +        continue;
 +      }
 +      fadeOutCopy(before, top, opacity);
 +      if (!after) continue;
 +      if (before.element.dataset.motion === "tool") replaced.add(row);
-+      fadeIn(after.mover, REPLACE_DELAY_MS, ROW_FADE_MS);
++      fadeIn(after.mover, replaceDelay, rowFade);
 +    }
 +
 +    for (const [key, position] of nextPositions) {
@@ -21809,7 +21837,7 @@ index 0000000000000000000000000000000000000000..149f2aff76eda37510a2ee449d650a75
 +      ? (homeOmega() ?? omegaFor(extent, SEND_OMEGA))
 +      : rising
 +        ? rising.omega
-+        : omegaFor(extent, TIMELINE_OMEGA);
++        : omegaFor(extent, folding ? FOLD_OMEGA : TIMELINE_OMEGA);
 +    const rowMovers = new Set(
 +      [...nextPositions].flatMap(([key, { mover }]) => (key.includes("\0") ? [] : [mover])),
 +    );
@@ -21849,12 +21877,12 @@ index 0000000000000000000000000000000000000000..149f2aff76eda37510a2ee449d650a75
 +      glideTo(position.mover, from, omega);
 +      fadeIn(
 +        position.mover,
-+        Math.max(whenVisible(from, omega), departures > 0 ? REPLACE_DELAY_MS : 0),
-+        pulled ? REPLY_FADE_MS : ROW_FADE_MS,
++        Math.max(whenVisible(from, omega), departures > 0 ? replaceDelay : 0),
++        pulled && !folding ? REPLY_FADE_MS : rowFade,
 +      );
 +    }
 +    for (const block of blocks) {
-+      fadeIn(block, pushed ? INSERT_DELAY_MS : 0, ROW_FADE_MS);
++      fadeIn(block, pushed && !folding ? INSERT_DELAY_MS : 0, rowFade);
 +    }
 +    for (const [id, { element, top }] of nextQueue) {
 +      const before = queue.get(id);
@@ -21889,6 +21917,7 @@ index 0000000000000000000000000000000000000000..149f2aff76eda37510a2ee449d650a75
 +    if (smoothScroll.active()) return;
 +    if (now - lastFoldAt > REALIGN_MS || now - lastGestureAt < 500) return;
 +    const viewHeight = scroller.clientHeight;
++    const omega = now - pressedFoldAt < FOLD_MS ? FOLD_OMEGA : TIMELINE_OMEGA;
 +    if (Math.abs(jump) < 0.5 || Math.abs(jump) > viewHeight) return;
 +    for (const [key, { mover, top, height }] of positions) {
 +      if (
@@ -21898,8 +21927,12 @@ index 0000000000000000000000000000000000000000..149f2aff76eda37510a2ee449d650a75
 +      ) {
 +        continue;
 +      }
-+      glideTo(mover, offsetBy(currentMomentum(mover), jump), TIMELINE_OMEGA);
++      glideTo(mover, offsetBy(currentMomentum(mover), jump), omega);
 +    }
++  };
++  const onPress = ({ target }: Event) => {
++    if (target instanceof Element && target.closest("[aria-expanded]"))
++      pressedFoldAt = performance.now();
 +  };
 +  const gestures = ["wheel", "touchmove", "pointerdown", "pointermove", "keydown"] as const;
 +  for (const gesture of gestures) {
@@ -21914,6 +21947,7 @@ index 0000000000000000000000000000000000000000..149f2aff76eda37510a2ee449d650a75
 +    attributeFilter: ["style", "data-timeline-row-id"],
 +  });
 +  scroller.addEventListener("scroll", onScroll, { passive: true });
++  scroller.addEventListener("click", onPress, { capture: true });
 +  follow([]);
 +  /** The list serves every conversation: nothing from the previous one may animate. */
 +  const forget = () => {
@@ -21938,6 +21972,7 @@ index 0000000000000000000000000000000000000000..149f2aff76eda37510a2ee449d650a75
 +    reveal.dispose();
 +    observer.disconnect();
 +    scroller.removeEventListener("scroll", onScroll);
++    scroller.removeEventListener("click", onPress, { capture: true });
 +    for (const gesture of gestures)
 +      window.removeEventListener(gesture, onGesture, { capture: true });
 +  };
@@ -26466,7 +26501,7 @@ index 0000000000000000000000000000000000000000..971fdbb05ca43004d10f2ea24bf86c1f
 +  return useLocalStorage("t3.sidebar.view", "project", SidebarView);
 +}
 diff --git a/apps/web/src/index.css b/apps/web/src/index.css
-index 318598b51652cd465d9bee1590bbf90203c74a4e..6e4936744ae7d53f6b2aeddf0e9a561702376c37 100644
+index 318598b51652cd465d9bee1590bbf90203c74a4e..20e724892494616bd548244c4214f7b9755158a2 100644
 --- a/apps/web/src/index.css
 +++ b/apps/web/src/index.css
 @@ -233,6 +233,10 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
@@ -27127,7 +27162,7 @@ index 318598b51652cd465d9bee1590bbf90203c74a4e..6e4936744ae7d53f6b2aeddf0e9a5617
 +/* Quiet: what is unfolded in a group fades in; on touch, the pressed row responds. */
 +[data-unfolding] [data-work-entry-id] {
 +  /* !important: the theme cuts every transition of tool rows in reduced motion. */
-+  transition: opacity 150ms ease-out !important;
++  transition: opacity 100ms ease-out !important;
 +  @starting-style {
 +    opacity: 0;
 +  }
