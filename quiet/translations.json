@@ -1,0 +1,326 @@
+{
+  "de": {
+    "98cf2436bbdf6207": "Wiederherstellen",
+    "dda0b75fc5854fda": "Löschen",
+    "22c7a141fadf50aa": "Abgelegter Prompt gelöscht",
+    "c35f7029987b0523": "Blendet Ordner ohne sichtbare Chats aus. Beim Start eines neuen Chats bleiben die Projekte verfügbar.",
+    "81389b04af151dc1": "Leere Projekte ausblenden",
+    "ffe4790c5f4692ce": "Nach Status gruppieren",
+    "5680da546abd0ba3": [
+      [
+        "count",
+        "plural",
+        {
+          "one": [
+            0,
+            " Unterchat"
+          ],
+          "other": [
+            0,
+            " Unterchats"
+          ]
+        }
+      ]
+    ],
+    "4c0c56c3d0923f06": "Fragt dich",
+    "c7d075993ef48101": "Fertig",
+    "66ee5f7a6b022eb5": "Zu prüfen",
+    "98f2af6b5589c1cd": "Thread archivieren",
+    "c6e1d4f94545dc5a": "Archivieren"
+  },
+  "en": {
+    "98cf2436bbdf6207": "Restore",
+    "dda0b75fc5854fda": "Delete",
+    "22c7a141fadf50aa": "Stashed prompt deleted",
+    "c35f7029987b0523": "Hide folders with no visible threads. Projects stay available when you start a new thread.",
+    "81389b04af151dc1": "Hide empty projects",
+    "ffe4790c5f4692ce": "Group by status",
+    "5680da546abd0ba3": [
+      [
+        "count",
+        "plural",
+        {
+          "one": [
+            0,
+            " sub-chat"
+          ],
+          "other": [
+            0,
+            " sub-chats"
+          ]
+        }
+      ]
+    ],
+    "4c0c56c3d0923f06": "Asking",
+    "c7d075993ef48101": "Done",
+    "66ee5f7a6b022eb5": "Review",
+    "98f2af6b5589c1cd": "Archive thread",
+    "c6e1d4f94545dc5a": "Archive"
+  },
+  "es": {
+    "98cf2436bbdf6207": "Restaurar",
+    "dda0b75fc5854fda": "Eliminar",
+    "22c7a141fadf50aa": "Prompt del stash eliminado",
+    "c35f7029987b0523": "Oculta las carpetas sin conversaciones visibles. Los proyectos siguen disponibles al iniciar una conversación.",
+    "81389b04af151dc1": "Ocultar proyectos vacíos",
+    "ffe4790c5f4692ce": "Agrupar por estado",
+    "5680da546abd0ba3": [
+      [
+        "count",
+        "plural",
+        {
+          "one": [
+            0,
+            " subchat"
+          ],
+          "other": [
+            0,
+            " subchats"
+          ]
+        }
+      ]
+    ],
+    "4c0c56c3d0923f06": "Te preguntan",
+    "c7d075993ef48101": "Listos",
+    "66ee5f7a6b022eb5": "Por revisar",
+    "98f2af6b5589c1cd": "Archivar hilo",
+    "c6e1d4f94545dc5a": "Archivar"
+  },
+  "fr": {
+    "98cf2436bbdf6207": "Restaurer",
+    "dda0b75fc5854fda": "Supprimer",
+    "22c7a141fadf50aa": "Prompt mis de côté supprimé",
+    "c35f7029987b0523": "Masque les dossiers sans discussion visible. Les projets restent disponibles pour démarrer une discussion.",
+    "81389b04af151dc1": "Masquer les projets vides",
+    "ffe4790c5f4692ce": "Grouper par statut",
+    "5680da546abd0ba3": [
+      [
+        "count",
+        "plural",
+        {
+          "one": [
+            0,
+            " sous-chat"
+          ],
+          "other": [
+            0,
+            " sous-chats"
+          ]
+        }
+      ]
+    ],
+    "4c0c56c3d0923f06": "En attente de toi",
+    "c7d075993ef48101": "Terminés",
+    "66ee5f7a6b022eb5": "À revoir",
+    "98f2af6b5589c1cd": "Archiver le fil",
+    "c6e1d4f94545dc5a": "Archiver"
+  },
+  "ja": {
+    "98cf2436bbdf6207": "復元",
+    "dda0b75fc5854fda": "削除",
+    "22c7a141fadf50aa": "退避したプロンプトを削除しました",
+    "c35f7029987b0523": "表示するスレッドがないフォルダを隠します。新しいスレッドを開始するときはプロジェクトを選べます。",
+    "81389b04af151dc1": "空のプロジェクトを非表示",
+    "ffe4790c5f4692ce": "ステータス別にグループ化",
+    "5680da546abd0ba3": [
+      [
+        "count",
+        "plural",
+        {
+          "other": [
+            0,
+            " 件のサブチャット"
+          ]
+        }
+      ]
+    ],
+    "4c0c56c3d0923f06": "返答待ち",
+    "c7d075993ef48101": "完了",
+    "66ee5f7a6b022eb5": "要確認",
+    "98f2af6b5589c1cd": "スレッドをアーカイブ",
+    "c6e1d4f94545dc5a": "アーカイブ"
+  },
+  "ko": {
+    "98cf2436bbdf6207": "복원",
+    "dda0b75fc5854fda": "삭제",
+    "22c7a141fadf50aa": "임시 저장한 프롬프트를 삭제했습니다",
+    "c35f7029987b0523": "표시할 스레드가 없는 폴더를 숨깁니다. 새 스레드를 시작할 때는 프로젝트를 선택할 수 있습니다.",
+    "81389b04af151dc1": "빈 프로젝트 숨기기",
+    "ffe4790c5f4692ce": "상태별로 그룹화",
+    "5680da546abd0ba3": [
+      [
+        "count",
+        "plural",
+        {
+          "other": [
+            "하위 채팅 ",
+            0,
+            "개"
+          ]
+        }
+      ]
+    ],
+    "4c0c56c3d0923f06": "답변 필요",
+    "c7d075993ef48101": "완료",
+    "66ee5f7a6b022eb5": "검토",
+    "98f2af6b5589c1cd": "스레드 보관",
+    "c6e1d4f94545dc5a": "보관"
+  },
+  "pl": {
+    "98cf2436bbdf6207": "Przywróć",
+    "dda0b75fc5854fda": "Usuń",
+    "22c7a141fadf50aa": "Usunięto odłożony prompt",
+    "c35f7029987b0523": "Ukrywa foldery bez widocznych wątków. Projekty pozostają dostępne przy tworzeniu wątku.",
+    "81389b04af151dc1": "Ukryj puste projekty",
+    "ffe4790c5f4692ce": "Grupuj według statusu",
+    "5680da546abd0ba3": [
+      [
+        "count",
+        "plural",
+        {
+          "few": [
+            0,
+            " podczaty"
+          ],
+          "many": [
+            0,
+            " podczatów"
+          ],
+          "one": [
+            0,
+            " podczat"
+          ],
+          "other": [
+            0,
+            " podczatu"
+          ]
+        }
+      ]
+    ],
+    "4c0c56c3d0923f06": "Czeka na odpowiedź",
+    "c7d075993ef48101": "Gotowe",
+    "66ee5f7a6b022eb5": "Do przejrzenia",
+    "98f2af6b5589c1cd": "Zarchiwizuj wątek",
+    "c6e1d4f94545dc5a": "Archiwizuj"
+  },
+  "pt-BR": {
+    "98cf2436bbdf6207": "Restaurar",
+    "dda0b75fc5854fda": "Excluir",
+    "22c7a141fadf50aa": "Prompt guardado excluído",
+    "c35f7029987b0523": "Oculta pastas sem conversas visíveis. Os projetos continuam disponíveis ao iniciar uma conversa.",
+    "81389b04af151dc1": "Ocultar projetos vazios",
+    "ffe4790c5f4692ce": "Agrupar por status",
+    "5680da546abd0ba3": [
+      [
+        "count",
+        "plural",
+        {
+          "one": [
+            0,
+            " subchat"
+          ],
+          "other": [
+            0,
+            " subchats"
+          ]
+        }
+      ]
+    ],
+    "4c0c56c3d0923f06": "Perguntando",
+    "c7d075993ef48101": "Concluídas",
+    "66ee5f7a6b022eb5": "Para revisar",
+    "98f2af6b5589c1cd": "Arquivar thread",
+    "c6e1d4f94545dc5a": "Arquivar"
+  },
+  "ru": {
+    "98cf2436bbdf6207": "Восстановить",
+    "dda0b75fc5854fda": "Удалить",
+    "22c7a141fadf50aa": "Спрятанный промпт удалён",
+    "c35f7029987b0523": "Скрывает папки без видимых чатов. При создании чата проекты остаются доступными.",
+    "81389b04af151dc1": "Скрывать пустые проекты",
+    "ffe4790c5f4692ce": "Группировать по статусу",
+    "5680da546abd0ba3": [
+      [
+        "count",
+        "plural",
+        {
+          "few": [
+            0,
+            " подчата"
+          ],
+          "many": [
+            0,
+            " подчатов"
+          ],
+          "one": [
+            0,
+            " подчат"
+          ],
+          "other": [
+            0,
+            " подчата"
+          ]
+        }
+      ]
+    ],
+    "4c0c56c3d0923f06": "Ждёт ответа",
+    "c7d075993ef48101": "Готово",
+    "66ee5f7a6b022eb5": "На проверку",
+    "98f2af6b5589c1cd": "Архивировать тред",
+    "c6e1d4f94545dc5a": "Архивировать"
+  },
+  "sv": {
+    "98cf2436bbdf6207": "Återställ",
+    "dda0b75fc5854fda": "Ta bort",
+    "22c7a141fadf50aa": "Undanlagd prompt borttagen",
+    "c35f7029987b0523": "Döljer mappar utan synliga trådar. Projekten kan fortfarande väljas när du startar en tråd.",
+    "81389b04af151dc1": "Dölj tomma projekt",
+    "ffe4790c5f4692ce": "Gruppera efter status",
+    "5680da546abd0ba3": [
+      [
+        "count",
+        "plural",
+        {
+          "one": [
+            0,
+            " underchatt"
+          ],
+          "other": [
+            0,
+            " underchattar"
+          ]
+        }
+      ]
+    ],
+    "4c0c56c3d0923f06": "Frågar dig",
+    "c7d075993ef48101": "Klara",
+    "66ee5f7a6b022eb5": "Att granska",
+    "98f2af6b5589c1cd": "Arkivera tråd",
+    "c6e1d4f94545dc5a": "Arkivera"
+  },
+  "zh": {
+    "98cf2436bbdf6207": "恢复",
+    "dda0b75fc5854fda": "删除",
+    "22c7a141fadf50aa": "已删除暂存的提示词",
+    "c35f7029987b0523": "隐藏没有可见对话的文件夹。新建对话时仍可选择这些项目。",
+    "81389b04af151dc1": "隐藏空项目",
+    "ffe4790c5f4692ce": "按状态分组",
+    "5680da546abd0ba3": [
+      [
+        "count",
+        "plural",
+        {
+          "other": [
+            0,
+            " 个子聊天"
+          ]
+        }
+      ]
+    ],
+    "4c0c56c3d0923f06": "等你回复",
+    "c7d075993ef48101": "已完成",
+    "66ee5f7a6b022eb5": "待查看",
+    "98f2af6b5589c1cd": "归档会话",
+    "c6e1d4f94545dc5a": "归档"
+  }
+}

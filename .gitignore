@@ -1,0 +1,20 @@
+# Made by build.sh
+/src/
+/dist/
+/dist.*/
+/.node/
+/.browsers/
+/built
+/review.txt
+/quiet.theme.previous.json
+# Your own settings
+/local.env
+# Made by watch.sh
+/.webhook
+/.webhook-adapt
+/.signaled
+/watch.log
+.DS_Store
+# Passed between the routines
+/adapt.txt
+/adapt-*.patch
