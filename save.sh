@@ -16,6 +16,10 @@ git -C "$src" ls-files --unmerged | cut -f2 | sort -u | while IFS= read -r f; do
 done
 left="$(find "$src/apps" "$src/packages" -name node_modules -prune -o -name '*.rej' -print)"
 [[ -z "$left" ]] || { printf 'Redo by hand, then delete:\n%s\n' "$left" >&2; exit 1; }
+# body:has(x) y, div:has(> x) > y: the browser restyles the whole page at every small change, and nothing is smooth anymore.
+slow="$({ git -C "$src" diff "$tag" -- ':(glob)apps/web/src/**/*.css' | sed -n 's/^+//p'; cat "$root/quiet/quiet.css"; } |
+  perl -0777 -ne 's{/\*.*?\*/}{}gs; while (/^\s*(?:[^{}&\n]*,\s*)?((?:body|html|main|div|section|ul|li)?:has(\((?:[^()]|(?2))*\))\s*[>+~]?\s*[\w.\[#*:][^{;]*)\{/gm) { print "$1\n" }')"
+[[ -z "$slow" ]] || { printf 'Put a class or an attribute in front of :has(), or nothing after it:\n%s\n' "$slow" >&2; exit 1; }
 git -C "$src" add -A apps packages
 tree="$(git -C "$src" write-tree)"
 # Options set here so the patch doesn't depend on your Git configuration.

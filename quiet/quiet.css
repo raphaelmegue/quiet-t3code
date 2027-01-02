@@ -223,17 +223,15 @@ li[data-thread-item] > [data-sidebar-row].h-9 { height: 32px !important; }
 /* Working and Settled stay at the bottom of the sidebar. */
 [data-testid="sidebar-status-working"] { margin-top: auto !important; }
 li:has(+ [data-testid="sidebar-status-working"]) { margin-bottom: 8px; }
-ul:has(> [data-testid="sidebar-status-working"]) > [data-testid="sidebar-settled-header"] { margin-top: 8px !important; }
+[data-testid="sidebar-status-working"] ~ [data-testid="sidebar-settled-header"] { margin-top: 8px !important; }
 
 /* ===== Conversation ===== */
 .chat-markdown, [data-user-message-bubble] { font-size: 15px !important; line-height: 1.6 !important; }
 /* Text slides under the title bar and under the composer: it blurs more and more while it fades into the background.
    Masked layers, each closer to the edge and a little stronger. Chromium drops the masks inside a rounded clip, so on these
    pages the sheet stops clipping: what it holds is see-through, and its own background draws the corners. */
-main:has([data-chat-canvas]) {
-  overflow: visible !important; background-image: none !important;
-  & > .bg-background, & .bg-background:has([data-chat-canvas]), & [data-chat-canvas] > .bg-background, & [data-chat-header] { background: transparent !important; }
-}
+main:has([data-chat-canvas]) { overflow: visible !important; background-image: none !important; }
+main :is(.bg-background:has([data-chat-canvas]), [data-chat-canvas] > .bg-background, [data-chat-header]) { background: transparent !important; }
 /* The fade does most of the work: half gone where the composer starts, then a faint, soft trace of the lines.
    It starts after the sheet's round corner, or it would smear the corner's line. */
 [data-chat-composer-overlay].bottom-0 {
@@ -333,13 +331,15 @@ main:has([data-chat-canvas]) {
   main[data-slot="sidebar-inset"]:has([data-workspace-area="panel"][data-preview-panel-mode="inline"]) {
     --gap: 4px; --r-inner: var(--r-control); --sheet-line: 0 0 0 1px rgb(255 255 255 / 7%);
     background: none !important; box-shadow: none !important;
+  }
+  main[data-slot="sidebar-inset"] {
     /* Room for the sheet's line, or only its corners show beside the sidebar. */
-    & > .bg-background { background: none !important; overflow: clip !important; overflow-clip-margin: 1px; }
-    & :has(+ [data-workspace-area="panel"]), & [data-workspace-area="panel"][data-preview-panel-mode="inline"] {
+    & > .bg-background:has([data-workspace-area="panel"][data-preview-panel-mode="inline"]) { background: none !important; overflow: clip !important; overflow-clip-margin: 1px; }
+    & .flex:has(+ [data-workspace-area="panel"][data-preview-panel-mode="inline"]), & [data-workspace-area="panel"][data-preview-panel-mode="inline"] {
       background: var(--background) !important; box-shadow: var(--sheet-line) !important;
       [data-panel-animations="true"] & { transition: width, margin, border-radius; transition-duration: var(--panel-animation-duration); transition-timing-function: var(--quiet-ease); }
     }
-    & :has(+ [data-workspace-area="panel"]) {
+    & .flex:has(+ [data-workspace-area="panel"][data-preview-panel-mode="inline"]) {
       --r-side: var(--r-inner); border-radius: var(--r-sheet) var(--r-side) var(--r-side) var(--r-sheet);
       &:has(+ [data-workspace-unavailable]) { --r-side: 0px; }
       &:has(+ [data-preview-panel-maximized="true"]) { box-shadow: none !important; }
@@ -532,7 +532,6 @@ a[aria-label="T3 Code home"] + div > button { border-radius: 999px !important; }
     padding-inline-start: 4px !important; border-bottom: 0 !important;
     box-shadow: inset 0 -1px var(--quiet-line);
     container-type: inline-size;
-    & > div:first-child { flex: 0 1 auto; }
     & [data-right-panel-tab-list] { width: auto; flex: 0 1 auto; }
     & [data-panel-add] { order: 2; }
     & [data-right-panel-tab-list] div:has(> [data-active-tab]) { padding-inline: 6px 0 !important; min-width: min-content; }
@@ -708,7 +707,8 @@ a[aria-label="T3 Code home"] + div > button { border-radius: 999px !important; }
     }
   }
   /* New tab: files and addresses use the same search. Tools keep their letter shortcuts. */
-  & [data-surface-launcher-keys] {
+  /* Not [data-surface-launcher-keys]: T3 removes it as soon as the panel starts to close. */
+  & [data-right-panel-surface-content] > [role="group"][data-workspace-focus-default] {
     container-type: size;
     --contrast-accent: var(--quiet-hover);
     padding-inline: clamp(12px, 3vw, 32px);
@@ -893,21 +893,9 @@ a[aria-label="T3 Code home"] + div > button { border-radius: 999px !important; }
 }
 [data-model-picker-sidebar] { padding: var(--menu-inset) var(--menu-gutter); }
 /* It follows its live size, so a menu that grows after opening moves back inside the window. */
-[data-slot="popover-positioner"]:has([data-model-picker-content], [data-phone-effort]) {
+[data-slot="popover-positioner"]:has([data-model-picker-content]) {
   height: auto !important; width: auto !important;
   & > [data-slot="popover-popup"] { position: relative !important; inset: auto !important; }
-}
-/* On a phone the effort floats over the page, which steps back: only the track is a surface. */
-@layer theme {
-  [data-slot="popover-popup"]:has([data-phone-effort]) {
-    background: none !important; border-color: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
-  }
-}
-[data-phone-effort] { --info: var(--quiet-focus); }
-body:has([data-phone-effort], [data-phone-models]) [data-slot="popover-backdrop"] {
-  background: linear-gradient(rgb(18 18 18 / 55%), rgb(18 18 18 / 88%) 60%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  transition: opacity 180ms ease-out;
-  &:is([data-starting-style], [data-ending-style]) { opacity: 0; }
 }
 :is([data-model-picker-sidebar], [data-model-picker-effort]) .rounded-xl { border-radius: var(--r-control); }
 [data-picker-models] [data-slot="combobox-list"] {
@@ -1207,8 +1195,8 @@ body:has([data-phone-effort], [data-phone-models]) [data-slot="popover-backdrop"
     background-color: rgb(255 255 255 / 7%);
     border-radius: var(--r-control);
     &:focus-within { box-shadow: inset 0 0 0 1px var(--quiet-focus); color: #ededed; }
-    & [data-slot="kbd"] { color: #d6d6d6; border-radius: var(--r-xs); }
   }
+  & [data-slot="kbd"] { color: #d6d6d6; border-radius: var(--r-xs); }
   & h3[id^="settings-nav-group-"]:not(.sr-only) { color: #a0a0a0; padding-inline: 10px; }
   & :is([data-settings-section], [role="option"]) {
     color: #cdcdcd; font-size: 13px; font-weight: 450; border-radius: var(--r-control);
@@ -1429,7 +1417,7 @@ body:has([data-phone-effort], [data-phone-models]) [data-slot="popover-backdrop"
     border-radius: var(--r-card); background: #212121; border: 1px solid var(--quiet-line);
     padding: 7px; gap: 0;
   }
-  & div:has(> [data-pull-request-key]) > div:has(> h2), & section > h2 {
+  & .space-y-3 > div > .pb-1, & section > h2 {
     padding: 8px 12px; color: #bcbcbc;
     & .tabular-nums { color: #bcbcbc; }
     & [data-slot="separator"] { background: var(--quiet-line); }
@@ -1439,7 +1427,7 @@ body:has([data-phone-effort], [data-phone-models]) [data-slot="popover-backdrop"
   & :is(section, div:has(> [data-pull-request-key])) > [data-slot="separator"] {
     width: auto; margin-inline: 12px; background: rgb(255 255 255 / 8%);
   }
-  & :is([data-pull-request-key], div:has(> [class~="@container/issue-row-meta"])) {
+  & :is([data-pull-request-key], .rounded-md:has(> [class~="@container/issue-row-meta"])) {
     border-radius: var(--r-control);
     & > button { border-radius: inherit; }
     & .text-2xs { font-size: 12px; }
@@ -1499,7 +1487,7 @@ body:has([data-phone-effort], [data-phone-models]) [data-slot="popover-backdrop"
 }
 .fixed:has(> div > div > .wr-mark) {
   display: grid; place-items: safe center; background: #181818; padding: 16px; overflow-y: auto;
-  & > div:has(> div > .wr-mark) {
+  & > .font-sans:has(> div > .wr-mark) {
     position: relative; inset: auto; overflow: visible;
     display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px 14px;
     width: min(100%, 480px); padding: 24px;
@@ -1509,10 +1497,10 @@ body:has([data-phone-effort], [data-phone-models]) [data-slot="popover-backdrop"
     --primary: #ededed !important; --contrast-primary-foreground: #181818 !important;
     --primary-foreground: #181818 !important;
     & > h1 { grid-column: 2; grid-row: 1; padding: 0; margin: 0; max-width: none; font-size: 20px; font-weight: 550; letter-spacing: normal; line-height: 26px; }
-    & > div:has(> .wr-mark) { display: contents; }
+    & > .justify-between { display: contents; }
     & .wr-mark { grid-column: 1; grid-row: 1; height: 22px; color: #ededed; animation: none; }
     & .wr-mark + div { grid-column: 1 / -1; text-align: start; padding: 0; }
-    & > div:has(.wr-mirror) { display: none; }
+    & > .overflow-hidden.border-t-\[3px\] { display: none; }
     & > div:last-child { position: static; grid-column: 1 / -1; padding: 0; }
     & > div:last-child > div:last-child { padding-top: 16px; border-top: 1px solid var(--quiet-line); flex-wrap: wrap; }
     & p { font-size: 14px; font-weight: 450; color: #bdbdbd; }
@@ -1532,7 +1520,7 @@ body:has([data-phone-effort], [data-phone-models]) [data-slot="popover-backdrop"
 
 /* ===== Small screens and touch ===== */
 /* A floating panel reveals its final layout. Respect the app's instant setting. */
-[data-slot="popover-popup"] { transition-property: opacity, scale; }
+[data-slot="popover-popup"] { transition-property: translate, opacity, scale; }
 @media (prefers-reduced-motion: no-preference) {
   [data-slot="sheet-popup"]:has([data-right-panel-tabbar]):not([style*="transition-duration: 0ms"]) {
     clip-path: inset(0);
@@ -1556,7 +1544,7 @@ body:has([data-phone-effort], [data-phone-models]) [data-slot="popover-backdrop"
   }
 }
 @media (max-width: 520px) {
-  body:has([data-slot="sheet-popup"][data-open] [data-right-panel-tabbar]) [data-sidebar-control] { visibility: hidden; }
+  body[data-panel-sheet] [data-sidebar-control] { visibility: hidden; }
   [data-slot="sheet-popup"]:has([data-right-panel-tabbar]) {
     width: 100% !important; max-width: none !important;
     border-inline-start: 0;
@@ -1707,7 +1695,7 @@ body:has([data-phone-effort], [data-phone-models]) [data-slot="popover-backdrop"
 @media (pointer: coarse) { [data-slot="toggle-group"][data-sidebar-tabs] { height: 44px; & [data-slot="toggle"] { height: 38px; } } }
 
 /* The project the list is limited to: 24px high, so 8px corners. */
-div:has(> [data-sidebar-search]) + div > [data-slot="button"] {
+[data-sidebar-line] + div > [data-slot="button"] {
   border-color: transparent !important; border-radius: 8px !important; background: rgb(255 255 255 / 8%) !important; box-shadow: none !important;
   &::before { display: none; }
   @media (hover: hover) { &:hover { background: var(--quiet-hover) !important; } }
@@ -1732,7 +1720,7 @@ div:has(> [data-sidebar-search]) + div > [data-slot="button"] {
 }
 /* Rows are gone before they would show again under it. The last row rests above --under, so nothing of it fades.
    The overflow is measured on scroll only: --under keeps the fade when the list changes without one. */
-:has(+ div > [data-sidebar-new-thread]) > [data-slot="scroll-area-viewport"] {
+.w-full.shrink-0 + .h-auto.flex-1 > [data-slot="scroll-area-viewport"] {
   --under: 44px; scroll-padding-bottom: calc(var(--under) + 4px);
   --tw-mask-bottom-from-position: calc(100% - max(var(--under), min(60px, var(--scroll-area-overflow-y-end, 0px)))) !important;
   --tw-mask-bottom-to-position: calc(100% - 14px) !important;

@@ -280,7 +280,7 @@ index 1a6bb527838438516d382f3533a332147e351662..db88b71d5ac126e66f2c23b56c2d3d36
    return (
      latestRunChanged ||
 diff --git a/apps/web/src/components/ChatView.tsx b/apps/web/src/components/ChatView.tsx
-index c2dc3f3c383f5b756708fc1df458dbbf924a33a1..f468a650292c5234db36ffde7317c69517337188 100644
+index c2dc3f3c383f5b756708fc1df458dbbf924a33a1..f1412cc34e9ce2dfcb1cb1ea8f19fa57a3d214c7 100644
 --- a/apps/web/src/components/ChatView.tsx
 +++ b/apps/web/src/components/ChatView.tsx
 @@ -7,16 +7,14 @@ import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell
@@ -427,19 +427,7 @@ index c2dc3f3c383f5b756708fc1df458dbbf924a33a1..f468a650292c5234db36ffde7317c695
        (activeThreadShell?.runningSubagentCount ?? 0) > 0 ||
        hasAnyThreadSubagents({
          currentThreadId: activeThreadId,
-@@ -2796,6 +2812,11 @@ export default function ChatView(props: ChatViewProps) {
-     if (nextHeight <= 0) return;
-     if (composerTimelineInsetRef.current !== nextHeight) {
-       composerTimelineInsetRef.current = nextHeight;
-+      // Lets themes fade the conversation out exactly where the composer starts.
-+      composerOverlayElement?.parentElement?.style.setProperty(
-+        "--chat-composer-overlay-height",
-+        `${nextHeight}px`,
-+      );
-       setComposerTimelineInset(nextHeight);
-     }
-     // Reserve the expanded composer height for the terminal drawer and empty placeholder.
-@@ -2932,6 +2953,7 @@ export default function ChatView(props: ChatViewProps) {
+@@ -2932,6 +2948,7 @@ export default function ChatView(props: ChatViewProps) {
      serverSettings: serverConfig?.settings ?? null,
      pullRequestPanelTarget,
      threadPanelPresentation,
@@ -447,7 +435,7 @@ index c2dc3f3c383f5b756708fc1df458dbbf924a33a1..f468a650292c5234db36ffde7317c695
      isServerThread,
      embedded,
      diffAvailable,
-@@ -3211,6 +3233,15 @@ export default function ChatView(props: ChatViewProps) {
+@@ -3211,6 +3228,15 @@ export default function ChatView(props: ChatViewProps) {
      messages,
    );
    const threadHandoffBannerItem = useThreadHandoffBannerItem(activeThreadShell);
@@ -463,7 +451,7 @@ index c2dc3f3c383f5b756708fc1df458dbbf924a33a1..f468a650292c5234db36ffde7317c695
    const composerBannerItems = (() => {
      const handoffItems = threadHandoffBannerItem === null ? [] : [threadHandoffBannerItem];
      const fallbackSelection = draftFallback?.selection;
-@@ -3410,7 +3441,8 @@ export default function ChatView(props: ChatViewProps) {
+@@ -3410,7 +3436,8 @@ export default function ChatView(props: ChatViewProps) {
        ...rightPanelShortcuts,
        ...threadLifecycleShortcuts,
        "rightPanel.close": ({ event }) => {
@@ -473,7 +461,7 @@ index c2dc3f3c383f5b756708fc1df458dbbf924a33a1..f468a650292c5234db36ffde7317c695
          if (!event.repeat) closeActiveRightPanelSurfaceStable();
        },
        "thread.copyReference": ({ event }) => {
-@@ -3614,6 +3646,41 @@ export default function ChatView(props: ChatViewProps) {
+@@ -3614,6 +3641,41 @@ export default function ChatView(props: ChatViewProps) {
      if (compactDisabled) return;
      void sendStandaloneCommand("/compact", gt`Failed to compact context.`);
    };
@@ -515,7 +503,7 @@ index c2dc3f3c383f5b756708fc1df458dbbf924a33a1..f468a650292c5234db36ffde7317c695
  
    const {
      getModelDisabledReason,
-@@ -3880,6 +3947,7 @@ export default function ChatView(props: ChatViewProps) {
+@@ -3880,6 +3942,7 @@ export default function ChatView(props: ChatViewProps) {
          <QueuedRunsControl
            ref={queuedRunsControlRef}
            canOperateThread={canOperateThread}
@@ -523,7 +511,7 @@ index c2dc3f3c383f5b756708fc1df458dbbf924a33a1..f468a650292c5234db36ffde7317c695
            steerShortcut={steerShortcut}
            editShortcutLabel={shortcutLabelForCommand(keybindings, "thread.editQueuedMessage", {
              context: { composerFocus: true },
-@@ -4155,10 +4223,12 @@ export default function ChatView(props: ChatViewProps) {
+@@ -4155,10 +4218,12 @@ export default function ChatView(props: ChatViewProps) {
    const panelToggleControls = (
      <PanelLayoutControls
        {...panelToggleControlProps}
@@ -538,7 +526,7 @@ index c2dc3f3c383f5b756708fc1df458dbbf924a33a1..f468a650292c5234db36ffde7317c695
    const panelLayoutControls = (
      <WorkspaceTitlebarControls
        showMaximizeControl={!shouldUsePlanSidebarSheet}
-@@ -4216,7 +4286,7 @@ export default function ChatView(props: ChatViewProps) {
+@@ -4216,7 +4281,7 @@ export default function ChatView(props: ChatViewProps) {
              ref={threadPanelPopoverAnchorRef}
              data-chat-header
              className={cn(
@@ -547,7 +535,7 @@ index c2dc3f3c383f5b756708fc1df458dbbf924a33a1..f468a650292c5234db36ffde7317c695
                isElectron
                  ? cn(
                      "drag-region flex h-[var(--workspace-topbar-height)] min-h-[var(--workspace-topbar-height)] shrink-0 items-center px-3 sm:px-5",
-@@ -4254,7 +4324,8 @@ export default function ChatView(props: ChatViewProps) {
+@@ -4254,7 +4319,8 @@ export default function ChatView(props: ChatViewProps) {
                originThreadId={originRef?.threadId}
                rightPanelOpen={inlineRightPanelOwnsTitleBar}
                // A pop-out is pinned to its thread, so its project is a label there.
@@ -557,7 +545,7 @@ index c2dc3f3c383f5b756708fc1df458dbbf924a33a1..f468a650292c5234db36ffde7317c695
                {...(activeDraftLogicalProjectKey
                  ? { onOpenProjectSettings: handleOpenDraftProjectSettingsStable }
                  : {})}
-@@ -4434,13 +4505,14 @@ export default function ChatView(props: ChatViewProps) {
+@@ -4434,13 +4500,14 @@ export default function ChatView(props: ChatViewProps) {
                  />
                </ThreadWorkspaceMutationIdProvider>
  
@@ -579,7 +567,7 @@ index c2dc3f3c383f5b756708fc1df458dbbf924a33a1..f468a650292c5234db36ffde7317c695
              </div>
  
              <div
-@@ -4471,7 +4543,8 @@ export default function ChatView(props: ChatViewProps) {
+@@ -4471,7 +4538,8 @@ export default function ChatView(props: ChatViewProps) {
                      <div className="absolute inset-x-0 bottom-full">
                        <div
                          // The dictation level pill floats in the same spot, so the headline steps up for it.
@@ -589,7 +577,7 @@ index c2dc3f3c383f5b756708fc1df458dbbf924a33a1..f468a650292c5234db36ffde7317c695
                          style={
                            forceExpandedMobileComposer
                              ? { viewTransitionName: MOBILE_DRAFT_HEADLINE_VIEW_TRANSITION_NAME }
-@@ -4598,7 +4671,6 @@ export default function ChatView(props: ChatViewProps) {
+@@ -4598,7 +4666,6 @@ export default function ChatView(props: ChatViewProps) {
                                                    : projectCloneSendBlockReason))
                                  }
                                  isPreparingWorktree={isPreparingWorktree && !sendQueuesBehindSetup}
@@ -597,7 +585,7 @@ index c2dc3f3c383f5b756708fc1df458dbbf924a33a1..f468a650292c5234db36ffde7317c695
                                  bannerItems={
                                    isDraftHeroState || composerBannerItems.length === 0
                                      ? EMPTY_COMPOSER_BANNER_ITEMS
-@@ -4654,9 +4726,8 @@ export default function ChatView(props: ChatViewProps) {
+@@ -4654,9 +4721,8 @@ export default function ChatView(props: ChatViewProps) {
                                    (activeThreadShell ?? activeThread)?.pullRequests
                                  }
                                  onComposerOverlayHeightChange={publishComposerOverlayHeightStable}
@@ -609,7 +597,7 @@ index c2dc3f3c383f5b756708fc1df458dbbf924a33a1..f468a650292c5234db36ffde7317c695
                                  promptRef={promptRef}
                                  composerImagesRef={composerImagesRef}
                                  composerFilesRef={composerFilesRef}
-@@ -4759,27 +4830,6 @@ export default function ChatView(props: ChatViewProps) {
+@@ -4759,27 +4825,6 @@ export default function ChatView(props: ChatViewProps) {
                                        : undefined
                                    }
                                    availableEnvironments={logicalProjectEnvironments}
@@ -637,7 +625,7 @@ index c2dc3f3c383f5b756708fc1df458dbbf924a33a1..f468a650292c5234db36ffde7317c695
                                  />
                                </div>
                              )}
-@@ -4823,78 +4873,89 @@ export default function ChatView(props: ChatViewProps) {
+@@ -4823,78 +4868,89 @@ export default function ChatView(props: ChatViewProps) {
                    onConfirm={handleSwitchCheckoutToThreadStable}
                  />
  
@@ -799,7 +787,7 @@ index c2dc3f3c383f5b756708fc1df458dbbf924a33a1..f468a650292c5234db36ffde7317c695
  
                  <PullRequestThreadDialogHost
                    threadKey={activeThreadKey}
-@@ -4932,6 +4993,11 @@ export default function ChatView(props: ChatViewProps) {
+@@ -4932,6 +4988,11 @@ export default function ChatView(props: ChatViewProps) {
        {rightPanelPresent && activeThreadRef && !embedded ? (
          <ChatRightPanel
            ref={rightPanelTabsRef}
@@ -811,7 +799,7 @@ index c2dc3f3c383f5b756708fc1df458dbbf924a33a1..f468a650292c5234db36ffde7317c695
            threadRef={activeThreadRef}
            sheet={shouldUsePlanSidebarSheet}
            workspaceLayoutElement={workspaceLayoutElement}
-@@ -4939,7 +5005,7 @@ export default function ChatView(props: ChatViewProps) {
+@@ -4939,7 +5000,7 @@ export default function ChatView(props: ChatViewProps) {
            widthStorageKey={
              settings.sharedPanelWidth ? undefined : `t3code:preview-panel-width:${activeThreadKey}`
            }
@@ -967,6 +955,30 @@ index dfe686e0adb01784bfee64693742a6f4e692764a..63da505f982f37f62725fc7faf325cf0
            active && visible && "[[data-panel-animations=true]_&]:starting:grid-rows-[0fr]!",
          )}
        >
+diff --git a/apps/web/src/components/RightPanelSheet.tsx b/apps/web/src/components/RightPanelSheet.tsx
+index 70c9dc44218ccc8df9bb56b6c51c614f0c4c5df5..29f641dc99d4be9005c71a2da8b3588c69d0ea05 100644
+--- a/apps/web/src/components/RightPanelSheet.tsx
++++ b/apps/web/src/components/RightPanelSheet.tsx
+@@ -1,5 +1,5 @@
+ import { T } from "gt-react";
+-import { type ReactNode } from "react";
++import { type ReactNode, useEffect } from "react";
+ 
+ import { Sheet, SheetHeader, SheetPopup, SheetTitle } from "./ui/sheet";
+ 
+@@ -9,6 +9,12 @@ export function RightPanelSheet(props: {
+   open: boolean;
+   onClose: () => void;
+ }) {
++  // Quiet hides the sidebar's button under an open sheet on a phone.
++  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- marks the body, which the sheet's portal is not inside of
++  useEffect(() => {
++    document.body.toggleAttribute("data-panel-sheet", props.open);
++    return () => document.body.removeAttribute("data-panel-sheet");
++  }, [props.open]);
+   return (
+     <Sheet
+       open={props.open}
 diff --git a/apps/web/src/components/RightPanelTabs.browser.test.tsx b/apps/web/src/components/RightPanelTabs.browser.test.tsx
 index 848da698e94226bc853322b568548aa826dd0202..47cb0854242d8d6edbbbaee79de20cf581c57052 100644
 --- a/apps/web/src/components/RightPanelTabs.browser.test.tsx
@@ -4052,7 +4064,7 @@ index f91b8135febd30cfd60c05fa1fef3f1c48c88960..c3867af3f6e4c7e5dd312cd1fc3a2102
 +  return lane.moving;
 +}
 diff --git a/apps/web/src/components/chat/ChatComposer.tsx b/apps/web/src/components/chat/ChatComposer.tsx
-index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce0815997846e5d3552 100644
+index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..9de194718d3d1fc008081b088e2281a97912369a 100644
 --- a/apps/web/src/components/chat/ChatComposer.tsx
 +++ b/apps/web/src/components/chat/ChatComposer.tsx
 @@ -172,6 +172,14 @@ import { ComposerStashBadge } from "./ComposerStashBadge";
@@ -4095,7 +4107,21 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
  import { buildPullRequestReferenceContext } from "../pullRequest/pullRequestDetail.logic";
  import { getComposerPromptInjectionState, getComposerReasoningStep } from "./composerProviderState";
  import { readPromptUltrathink } from "./TraitsPicker";
-@@ -552,8 +562,6 @@ export interface ChatComposerProps {
+@@ -419,6 +429,13 @@ import { composerCommandKeyHandler } from "./composerCommandKey";
+ import { promptSuggestionToAccept, usePromptSuggestion } from "./usePromptSuggestion";
+ import { useFreshSessionArmed } from "./freshSessionArms";
+ 
++/** The scroll arrow, outside the composer, goes over the dictation pill while it shows. */
++function markDictating(pill: HTMLElement | null) {
++  const pane = pill?.closest("[data-chat-composer-overlay]")?.parentElement;
++  pane?.setAttribute("data-dictating", "");
++  return () => pane?.removeAttribute("data-dictating");
++}
++
+ function consumePasteAsTextShortcut(deadline: { current: number }): boolean {
+   const armed = Date.now() <= deadline.current;
+   deadline.current = 0;
+@@ -552,8 +569,6 @@ export interface ChatComposerProps {
    isPreparingWorktree: boolean;
    canSteer: boolean;
    bannerItems: readonly ComposerBannerStackItem[];
@@ -4104,7 +4130,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
    resumeCompactionTokens: number | null;
    keepFullHistory: boolean;
    onToggleKeepFullHistory: () => void;
-@@ -602,6 +610,10 @@ export interface ChatComposerProps {
+@@ -602,6 +617,10 @@ export interface ChatComposerProps {
    onComposerOverlayHeightChange: (height: number) => void;
    /** The new-thread strip names the permissions, so the controls row hides its chip. */
    permissionsShownInStrip: boolean;
@@ -4115,7 +4141,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
  
    promptRef: React.RefObject<string>;
    composerImagesRef: React.RefObject<ComposerImageAttachment[]>;
-@@ -1468,6 +1480,8 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -1468,6 +1487,8 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
    const [composerMenuAnchor, setComposerMenuAnchor] = useState<HTMLDivElement | null>(null);
    const [hasWrappedPrompt, observeWrappedPrompt] = useComposerMultilinePrompt();
    const hasMultilinePrompt = prompt.includes("\n") || hasWrappedPrompt;
@@ -4124,7 +4150,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
    // A pending question stays expanded: its card moves into the banner dock,
    // so collapsing would leave the surface empty and squashed beneath it.
    const isComposerCollapsedMobile =
-@@ -1582,8 +1596,11 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -1582,8 +1603,11 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
      composerPreviewAnnotations.length === 0 &&
      composerReviewComments.length === 0;
    const linkedEnvironments = useLinkedEnvironments(environmentId);
@@ -4136,7 +4162,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
      settledTrigger: settledComposerTrigger,
      isLoading: isComposerMenuLoading,
      emptyState: composerMenuEmptyState,
-@@ -1603,6 +1620,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -1603,6 +1627,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
      freshSessionAvailable: props.onFreshSession !== undefined,
      compactSlashCommandAvailable,
      slashCommandAtPromptStart,
@@ -4144,7 +4170,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
      selectedProvider,
      selectedProviderSkills:
        composerTrigger &&
-@@ -1631,6 +1649,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -1631,6 +1656,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
      highlightedItemId: composerHighlightedItemId,
      currentSearchKey: composerMenuSearchKey,
      highlightedSearchKey: composerHighlightedSearchKey,
@@ -4152,7 +4178,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
    });
    const activeComposerMenuItem =
      composerMenuItems.find((item) => item.id === activeComposerMenuItemId) ?? null;
-@@ -2568,21 +2587,20 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -2568,21 +2594,21 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
          : null,
      );
    }, [dictationLevelFloats]);
@@ -4176,6 +4202,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
 +  const dictationPill =
 +    dictationLevelFloats && !levelInComposer ? (
 +      <div
++        ref={markDictating}
 +        data-chat-composer-dictation-pill="true"
 +        className="pointer-events-none absolute inset-x-0 bottom-full z-20 mb-2 flex justify-center"
 +      >
@@ -4188,7 +4215,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
    const speechDownload = speechInput.state.phase === "idle" ? (speechInput.download ?? null) : null;
    const downloadSpeechModel = useStableCallback(() => void speechInput.setup.download());
    const cancelSpeechModelDownload = useStableCallback(
-@@ -2694,6 +2712,20 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -2694,6 +2720,20 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
      });
      const { snapshot, trigger } = resolveActiveComposerTrigger();
      if (!trigger) return;
@@ -4209,7 +4236,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
      if (item.type === "path") {
        if (!isPathSuggestionCurrent(item.searchTarget, trigger, environmentId, gitCwd)) return;
        const replacement = `${serializeComposerFileLink(item.path)} `;
-@@ -2950,14 +2982,8 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -2950,14 +2990,8 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
  
    const nudgeComposerMenuHighlight = (key: "ArrowDown" | "ArrowUp") => {
      if (composerMenuItems.length === 0) return;
@@ -4226,7 +4253,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
      setComposerHighlightedItemId(nextItem?.id ?? null);
      setComposerHighlightedSearchKey(composerMenuSearchKey);
    };
-@@ -3337,7 +3363,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -3337,7 +3371,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
      !isSendBusy &&
      !freshSessionArmed &&
      !voiceInputActive &&
@@ -4235,7 +4262,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
      !isComposerApprovalState &&
      !activePendingProgress &&
      !projectSelectionRequired &&
-@@ -5135,32 +5161,6 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -5135,32 +5169,6 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
          <ComposerBanner.Column>
            <ComposerBannerStack items={shelfItems} />
            <ReadAloudBar />
@@ -4268,7 +4295,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
          </ComposerBanner.Column>
          <ComposerStashBadge
            count={stashQueue.length}
-@@ -5182,9 +5182,40 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -5182,9 +5190,40 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
            ref={composerMainSurfaceRef}
            data-inline-resting-controls="true"
          >
@@ -4309,7 +4336,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
              data-chat-composer-mobile-collapsed={isComposerCollapsedMobile ? "true" : "false"}
              className={cn(
                "rounded-2xl transition-[background-color] duration-200",
-@@ -5195,7 +5226,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -5195,7 +5234,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
              )}
            >
              {showCollapsedMobilePromptRow ? (
@@ -4318,7 +4345,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
                  <button
                    type="button"
                    data-chat-composer-transition-prompt="true"
-@@ -5225,56 +5256,59 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -5225,56 +5264,59 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                    )}
                  </button>
                  {collapsedComposerImagePreviews}
@@ -4427,7 +4454,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
                </div>
              ) : null}
  
-@@ -5289,8 +5323,10 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -5289,8 +5331,10 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                }}
                data-chat-composer-body="true"
                className={cn(
@@ -4440,7 +4467,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
                  isComposerCollapsedMobile && "hidden",
                )}
              >
-@@ -5328,12 +5364,16 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -5328,12 +5372,16 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                <DeferredComposerCommandMenuLayer
                  open={composerSuggestionsVisible}
                  anchor={composerMenuAnchor}
@@ -4457,7 +4484,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
                    resolvedTheme={resolvedTheme}
                    isLoading={isComposerMenuLoading}
                    triggerKind={composerTriggerKind}
-@@ -5400,7 +5440,11 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -5400,7 +5448,11 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                      buildContextClipboardFragment={buildContextClipboardFragmentStable}
                      importContextFragment={importContextFragmentStable}
                      skills={selectedProviderSkills}
@@ -4470,7 +4497,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
                      onChange={onPromptChangeStable}
                      onCommandKeyDown={onComposerCommandKeyStable}
                      onPageScrollKeyDown={onPageScrollKeyDown}
-@@ -5420,7 +5464,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -5420,7 +5472,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                              ? gt`Choose an option above`
                              : activePendingProgress.activeQuestion?.options.length === 0
                                ? gt`Type your answer`
@@ -4479,7 +4506,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
                            : projectSelectionRequired
                              ? gt`Choose a project above to start a thread`
                              : showProviderUnavailable
-@@ -5470,7 +5514,10 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -5470,7 +5522,10 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                  {showMobilePendingAnswerActions ? (
                    <div
                      data-chat-composer-mobile-pending-actions="true"
@@ -4491,7 +4518,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
                    >
                      <ComposerPrimaryActions
                        compact
-@@ -5526,6 +5573,18 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -5526,6 +5581,18 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                  )}
                >
                  {composerAttachButton ? <div className="me-2">{composerAttachButton}</div> : null}
@@ -4510,7 +4537,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
                  {keys.length > 0 ? (
                    <Button
                      type="button"
-@@ -5546,64 +5605,84 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -5546,64 +5613,84 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                    }
                    className="relative flex min-w-0 flex-1 flex-nowrap items-center justify-end gap-2"
                  >
@@ -4652,7 +4679,7 @@ index 4f2ecd00844ed8fcde211063d9cc85586c1d89fe..eec8355b750c6eed2f1d2ce081599784
                  </div>
                </div>
              )}
-@@ -5611,7 +5690,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -5611,7 +5698,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                <div className="h-8">
                  <div
                    ref={setInlineRestingControlsHost}
@@ -8276,7 +8303,7 @@ index 818c91296eb89e369b2dc7bce1602504a3538248..34a77931c578bc6de36ab004caf2b58f
      </div>
    ) : null;
 diff --git a/apps/web/src/components/chat/ComposerSurface.tsx b/apps/web/src/components/chat/ComposerSurface.tsx
-index 2b86a58d4c2e2db5af82a5f9c8e5b42270d5d3e7..925e0b0d06140d247533f110274e17092eaa7617 100644
+index 2b86a58d4c2e2db5af82a5f9c8e5b42270d5d3e7..0651a28bdf32f5fcaca2bdb4da4540af2a20081a 100644
 --- a/apps/web/src/components/chat/ComposerSurface.tsx
 +++ b/apps/web/src/components/chat/ComposerSurface.tsx
 @@ -68,7 +68,7 @@ function ContextStrip({ className, ...props }: ComponentProps<"div">) {
@@ -8288,6 +8315,28 @@ index 2b86a58d4c2e2db5af82a5f9c8e5b42270d5d3e7..925e0b0d06140d247533f110274e1709
          className,
        )}
        {...props}
+@@ -76,4 +76,21 @@ function ContextStrip({ className, ...props }: ComponentProps<"div">) {
+   );
+ }
+ 
++// A label that shows itself needs no tooltip. An attribute, because body:has(…:hover) in CSS makes
++// the browser restyle the whole page at every change in it.
++if (typeof document !== "undefined") {
++  document.addEventListener(
++    "pointerover",
++    (event) => {
++      const control =
++        event.target instanceof Element &&
++        event.target.closest(
++          ".composer-context-tray:not([data-compact]) button[data-composer-context-control]",
++        );
++      document.body.toggleAttribute("data-context-hover", Boolean(control));
++    },
++    { passive: true },
++  );
++}
++
+ export const ComposerSurface = { Shell, Host, ContextStrip };
 diff --git a/apps/web/src/components/chat/DraftHeroHeadline.browser.test.tsx b/apps/web/src/components/chat/DraftHeroHeadline.browser.test.tsx
 index 17030ebe9e30edecce2b694bc3d6427c02bfd059..d9b63038c602b4aa9eabd8b052bfd119c5b4526b 100644
 --- a/apps/web/src/components/chat/DraftHeroHeadline.browser.test.tsx
@@ -12174,7 +12223,7 @@ index 865d13b426de3cb304e05533a0806cdcd78577f2..9efe73567721d915279e72b7804bf2e6
          expanded={expanded}
          remaining={rest.length}
 diff --git a/apps/web/src/components/chat/ThreadDetailsMachineLoad.tsx b/apps/web/src/components/chat/ThreadDetailsMachineLoad.tsx
-index 99a387daf8f1422a03c91597e0f8d5245796c37f..6e3283d6edee230e168f5eda7e9e4d2f7ee0cdfe 100644
+index 99a387daf8f1422a03c91597e0f8d5245796c37f..262c5129c41faee24074c299d83992bce1af1d97 100644
 --- a/apps/web/src/components/chat/ThreadDetailsMachineLoad.tsx
 +++ b/apps/web/src/components/chat/ThreadDetailsMachineLoad.tsx
 @@ -4,22 +4,38 @@ import {
@@ -12195,8 +12244,9 @@ index 99a387daf8f1422a03c91597e0f8d5245796c37f..6e3283d6edee230e168f5eda7e9e4d2f
  import * as AsyncResult from "effect/reactivity/AsyncResult";
  import * as Atom from "effect/reactivity/Atom";
  import { useGT, plural, part } from "gt-react";
+-import { use, useState, useSyncExternalStore } from "react";
 +import { Link } from "@tanstack/react-router";
- import { use, useState, useSyncExternalStore } from "react";
++import { use, useEffect, useState, useSyncExternalStore } from "react";
  
 +import { cn } from "../../lib/utils";
  import { formatBytes } from "../../lib/formatBytes";
@@ -12221,7 +12271,17 @@ index 99a387daf8f1422a03c91597e0f8d5245796c37f..6e3283d6edee230e168f5eda7e9e4d2f
  
  const IDLE_HOST_RESOURCES_ATOM = Atom.make(
    AsyncResult.initial<HostResourcesSnapshot, never>(),
-@@ -149,6 +165,68 @@ function DiskTooltip({
+@@ -35,6 +51,9 @@ function readDocumentVisible(): boolean {
+   return typeof document === "undefined" || document.visibilityState !== "hidden";
+ }
+ 
++/** Each machine's last sample: a card that opens again shows its gauges at once. */
++const lastSamples = new Map<EnvironmentId, HostResourcesSnapshot>();
++
+ const readServerDocumentVisible = () => true;
+ 
+ const toneOf = (level: HostPressureLevel | undefined): UsageTone =>
+@@ -149,6 +168,68 @@ function DiskTooltip({
    );
  }
  
@@ -12290,7 +12350,7 @@ index 99a387daf8f1422a03c91597e0f8d5245796c37f..6e3283d6edee230e168f5eda7e9e4d2f
  /** CPU, memory and disk on the machine the thread runs on, colored by whether work there stalls. */
  export function ThreadDetailsMachineLoad({
    environmentId,
-@@ -156,6 +234,7 @@ export function ThreadDetailsMachineLoad({
+@@ -156,6 +237,7 @@ export function ThreadDetailsMachineLoad({
    readonly environmentId: EnvironmentId;
  }) {
    const gt = useGT();
@@ -12298,7 +12358,21 @@ index 99a387daf8f1422a03c91597e0f8d5245796c37f..6e3283d6edee230e168f5eda7e9e4d2f
    const hiddenThread = use(HiddenThreadContext);
    const documentVisible = useSyncExternalStore(
      subscribeDocumentVisibility,
-@@ -187,86 +266,142 @@ export function ThreadDetailsMachineLoad({
+@@ -177,7 +259,12 @@ export function ThreadDetailsMachineLoad({
+   );
+   // A reconnecting query keeps its last sample, also briefly after it reconnects. Live gauges
+   // stay hidden until a sample newer than the one held when the connection dropped arrives.
+-  const sample = result._tag === "Success" ? result.value : null;
++  const live = result._tag === "Success" ? result.value : null;
++  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- keeps the sample for the card's next opening, in a module map no render can write to
++  useEffect(() => {
++    if (live !== null) lastSamples.set(environmentId, live);
++  }, [environmentId, live]);
++  const sample = live ?? lastSamples.get(environmentId) ?? null;
+   const [staleSample, setStaleSample] = useState<typeof sample>(null);
+   if (!connected && sample !== null && sample !== staleSample) setStaleSample(sample);
+   if (!connected || sample === null || sample === staleSample) return null;
+@@ -187,86 +274,142 @@ export function ThreadDetailsMachineLoad({
    const cpuTone = toneOf(pressure?.cpu);
    const ioTone = toneOf(pressure?.io);
    const ioDetail = gt`Some tasks are waiting for disk reads or writes.`;
@@ -12548,10 +12622,30 @@ index c390f00cc2ec900be5002d8ae9873a804f1e7abd..bb300760d6a57955ed61977cb50f6a7b
    await expect.element(row).toHaveAccessibleName(/cached.*output.*compact/i);
  });
 diff --git a/apps/web/src/components/chat/ThreadDetailsPanel.tsx b/apps/web/src/components/chat/ThreadDetailsPanel.tsx
-index 9905562aa744d1e885c11e63d2c6a82f860b9df1..9f8048be0ddc9eb1b30b3fc5757f9e4715d4daf8 100644
+index 9905562aa744d1e885c11e63d2c6a82f860b9df1..c45474ab60222a6e46410dcb1071bc45c419d33c 100644
 --- a/apps/web/src/components/chat/ThreadDetailsPanel.tsx
 +++ b/apps/web/src/components/chat/ThreadDetailsPanel.tsx
-@@ -201,7 +201,8 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
+@@ -27,6 +27,7 @@ import {
+   type ThreadDetailsUsageInput,
+ } from "./ThreadDetailsUsage";
+ import { ThreadDetailsTasks } from "./ThreadDetailsTasks";
++import { useContextEstimate } from "./useContextReport";
+ import type { TaskListPlan } from "../../session-logic";
+ import { ThreadDetailsItemsMenuItems } from "./ThreadDetailsItemsMenu";
+ import {
+@@ -112,6 +113,11 @@ const scratchWorkspaceRootAtomFamily = Atom.family((environmentId: EnvironmentId
+ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
+   const visible = useClientSettings(resolveThreadDetailsVisibility);
+   const order = useClientSettings(resolveThreadDetailsOrder);
++  // Asked while the card is still closed, so its first opening already draws the context's list.
++  useContextEstimate(
++    visible.context && props.usage.contextWindow ? (props.usage.contextSession ?? null) : null,
++    props.usage.contextWindow?.updatedAt ?? "",
++  );
+   const [menuPosition, setMenuPosition] = useState<{ x: number; y: number } | null>(null);
+   const t3File = useT3ProjectFileState(
+     props.environmentId,
+@@ -201,7 +207,8 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
          setMenuPosition({ x: event.clientX, y: event.clientY });
        }}
      >
@@ -12561,7 +12655,7 @@ index 9905562aa744d1e885c11e63d2c6a82f860b9df1..9f8048be0ddc9eb1b30b3fc5757f9e47
          // Section flags follow the rows that will render, so no empty section steals the divider rule.
          const show = {
            environment: visible.environment,
-@@ -218,7 +219,7 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
+@@ -218,7 +225,7 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
              (folderIsRepo || (!tracksFolders && taskFolder === null)) &&
              (visible.gitActions || (showChanges && folderIsRepo)),
            // Also for a project that tracks nothing: a thread can change a submodule.
@@ -12570,7 +12664,7 @@ index 9905562aa744d1e885c11e63d2c6a82f860b9df1..9f8048be0ddc9eb1b30b3fc5757f9e47
          };
          const runContextProps = {
            layout: "panel",
-@@ -294,7 +295,7 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
+@@ -294,7 +301,7 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
            git:
              show.git && props.gitCwd ? (
                <GitActionsControl
@@ -12579,7 +12673,7 @@ index 9905562aa744d1e885c11e63d2c6a82f860b9df1..9f8048be0ddc9eb1b30b3fc5757f9e47
                  showActions={visible.gitActions}
                  showChanges={showChanges}
                  gitCwd={props.gitCwd}
-@@ -320,18 +321,18 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
+@@ -320,18 +327,18 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
              />
            ) : null,
            servers:
@@ -12601,7 +12695,7 @@ index 9905562aa744d1e885c11e63d2c6a82f860b9df1..9f8048be0ddc9eb1b30b3fc5757f9e47
                <ThreadRelationshipsPanel
                  environmentId={props.environmentId}
                  threadId={props.threadId}
-@@ -341,7 +342,7 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
+@@ -341,7 +348,7 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
              ) : null,
            tasks:
              visible.tasks && props.taskList ? (
@@ -12610,7 +12704,7 @@ index 9905562aa744d1e885c11e63d2c6a82f860b9df1..9f8048be0ddc9eb1b30b3fc5757f9e47
              ) : null,
            usage: visible.usage ? (
              <ThreadDetailsUsage
-@@ -352,7 +353,12 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
+@@ -352,7 +359,12 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
            ) : null,
            context:
              visible.context && props.usage.contextWindow ? (
@@ -14968,6 +15062,19 @@ index 87205d86e5dae3545e66e03966276a72318a0e18..1fa072c968f291ec3151d48f0fbaa441
        className={cn(
          "flex items-center gap-2 text-xs tabular-nums transition-opacity duration-200",
          alwaysVisible
+diff --git a/apps/web/src/components/chat/TimelineMinimap.tsx b/apps/web/src/components/chat/TimelineMinimap.tsx
+index 7a3e9eecacdfc800fee5d93bc3d87933ca18663c..f4053822926b9ad7ff9963a59a15c56f89914f46 100644
+--- a/apps/web/src/components/chat/TimelineMinimap.tsx
++++ b/apps/web/src/components/chat/TimelineMinimap.tsx
+@@ -178,7 +178,7 @@ export function TimelineMinimap({
+   const hitArea = (
+     <div
+       className={cn(
+-        "pointer-events-none absolute bottom-0 h-[calc(100cqh+var(--chat-header-height,0px))] w-18",
++        "timeline-minimap-lane pointer-events-none absolute bottom-0 h-[calc(100cqh+var(--chat-header-height,0px))] w-18",
+         // Align to the viewport edge even when the scroller's lane insets differ.
+         "left-[calc(50%-50cqw+(var(--chat-lane-inset-end,0px)-var(--chat-lane-inset-start,0px))/2)]",
+         !hasPersistentGutter && "hidden [@media(pointer:fine)]:block",
 diff --git a/apps/web/src/components/chat/TimelineOverlays.tsx b/apps/web/src/components/chat/TimelineOverlays.tsx
 index 3c5268c32470e8f9103b513d08fb3e77e321cd0b..17b51810fe0751d41f50e0021402ce422c3485c3 100644
 --- a/apps/web/src/components/chat/TimelineOverlays.tsx
@@ -15622,7 +15729,7 @@ index efe65684bda981a61fc0fa27f3e26f8f615f5232..0cbd606d82fb79bab16571d9540bb99a
            onError={onError}
          />
 diff --git a/apps/web/src/components/chat/canvasStore.test.ts b/apps/web/src/components/chat/canvasStore.test.ts
-index 72715038bd5a1093e7dd3d4cf539f502cf443824..d1d0b5163db8ae3f3c0c7a98a5092020be9eaced 100644
+index 72715038bd5a1093e7dd3d4cf539f502cf443824..a6baa5a3420f25ea238e46e9a37cd8ec3d0052f3 100644
 --- a/apps/web/src/components/chat/canvasStore.test.ts
 +++ b/apps/web/src/components/chat/canvasStore.test.ts
 @@ -35,8 +35,9 @@ describe("chat canvas model", () => {
@@ -15637,15 +15744,69 @@ index 72715038bd5a1093e7dd3d4cf539f502cf443824..d1d0b5163db8ae3f3c0c7a98a5092020
    });
  
    it("gives a closed card the presentation it opens in beside a dragged preview", () => {
-@@ -144,7 +145,7 @@ describe("chat canvas model", () => {
+@@ -144,7 +145,21 @@ describe("chat canvas model", () => {
  
      it("keeps the chat still while the panel slides past it", () => {
        const opening = transitioning(settled(1116), 576, 936);
 -      expect(resolve(opening).chat).toEqual({ left: 56, width: 736, insetStart: 0, insetEnd: 88 });
 +      expect(resolve(opening).chat).toEqual({ left: 68, width: 736, insetStart: 0, insetEnd: 64 });
++    });
++
++    it("keeps one inset for the whole move when the card stays visible", () => {
++      const insets = [1100, 1180, 1260, 1340].map(
++        (width) =>
++          resolveChatCanvasModel({
++            measurements: transitioning(settled(1100), 1340, width),
++            detailsCardMeasurement: { threadRef, width: 280, fullContentHeight: 400 },
++            threadRef,
++            preview: null,
++            detailsCardInlineOpen: true,
++          }).chatLaneInsetEnd,
++      );
++      expect(new Set(insets).size).toBe(1);
      });
  
      it("carries on from the interrupted frame when a transition is replaced", () => {
+diff --git a/apps/web/src/components/chat/canvasStore.ts b/apps/web/src/components/chat/canvasStore.ts
+index 72546cd0bb0144c01e945430031acf79a11daa71..d3ee5cfe4a6599bd428e5cd54904ead6eee9be20 100644
+--- a/apps/web/src/components/chat/canvasStore.ts
++++ b/apps/web/src/components/chat/canvasStore.ts
+@@ -212,8 +212,7 @@ export function resolveChatCanvasModel({
+     {
+       measurements,
+       preview,
+-      cardWaitsForTransition:
+-        detailsCardInlineOpen && threadRef !== null && preferredDetailsCard === null,
++      cardOpen: detailsCardInlineOpen && threadRef !== null,
+     },
+   );
+   // A closed card reports the presentation it would open in; otherwise opening it under a
+@@ -334,20 +333,21 @@ export function resolveCardLaneAnchor(measurements: ChatCanvasMeasurements): Car
+ 
+ // An open card that does not fit throughout a panel transition is hidden until it ends. Meanwhile
+ // the chat keeps clear of a stand-in for it, so both ends match their settled layouts and the chat
+-// never recenters or resizes when the card appears.
++// never recenters or resizes when the card appears. A card that stays visible gets the same lane:
++// its inset follows the live width in CSS, where a measured one restyles the chat on every frame.
+ function reserveWaitingCardLane(
+   layout: ReturnType<typeof resolveChatCanvasLayout>,
+   {
+     measurements,
+     preview,
+-    cardWaitsForTransition,
++    cardOpen,
+   }: {
+     measurements: ChatCanvasMeasurements;
+     preview: ChatCanvasPreview | null;
+-    cardWaitsForTransition: boolean;
++    cardOpen: boolean;
+   },
+ ) {
+-  if (!cardWaitsForTransition || preview !== null || !measurements.transition) {
++  if (!cardOpen || preview !== null || !measurements.transition) {
+     return { layout, chatLaneInsetEnd: `${layout.chat.insetEnd}px` };
+   }
+   const { width, padding, maxChatWidth } = measurements;
 diff --git a/apps/web/src/components/chat/compaction.logic.ts b/apps/web/src/components/chat/compaction.logic.ts
 index f468fe6873b45f092a3e731078aff8eb8254662d..c90d116f22944bf96175a71cf674c1aa279f69f7 100644
 --- a/apps/web/src/components/chat/compaction.logic.ts
@@ -15787,10 +15948,10 @@ index 3cc3d4324fc9885d0a1c72be88d36beb44e59ce6..63bafc90df1ac8848be0c121ec1cbcc9
  }
 diff --git a/apps/web/src/components/chat/composerModelPicker.css b/apps/web/src/components/chat/composerModelPicker.css
 new file mode 100644
-index 0000000000000000000000000000000000000000..8940649116f5a94fbef124fefa6d542e529825ba
+index 0000000000000000000000000000000000000000..80a6d4b9840aca6391c2fe6c193be53d5b240732
 --- /dev/null
 +++ b/apps/web/src/components/chat/composerModelPicker.css
-@@ -0,0 +1,543 @@
+@@ -0,0 +1,547 @@
 +[data-chat-provider-model-picker],
 +[data-model-picker-option-menu],
 +[data-composer-catalog] {
@@ -15900,7 +16061,9 @@ index 0000000000000000000000000000000000000000..8940649116f5a94fbef124fefa6d542e
 +  max-width: none !important;
 +  margin-inline: auto;
 +}
-+body:has([data-composer-catalog="phone"]) [data-slot="popover-backdrop"] {
++[data-slot="popover-backdrop"]:has(
++  ~ [data-slot="popover-positioner"] [data-composer-catalog="phone"]
++) {
 +  background: #0003;
 +  -webkit-backdrop-filter: blur(7px);
 +  backdrop-filter: blur(7px);
@@ -16314,7 +16477,9 @@ index 0000000000000000000000000000000000000000..8940649116f5a94fbef124fefa6d542e
 +  [data-composer-catalog] *,
 +  [data-composer-catalog] *::before,
 +  [data-composer-catalog] *::after,
-+  body:has([data-composer-catalog="phone"]) [data-slot="popover-backdrop"] {
++  [data-slot="popover-backdrop"]:has(
++    ~ [data-slot="popover-positioner"] [data-composer-catalog="phone"]
++  ) {
 +    transition: none !important;
 +    animation: none !important;
 +  }
@@ -17527,10 +17692,10 @@ index c5ed19bce0f0c20dfd506c2cfc9f68d2f7cb2b54..00a797971940372e014dbd7bc19146c0
  }
 diff --git a/apps/web/src/components/chat/useContextReport.ts b/apps/web/src/components/chat/useContextReport.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..4b9dc10737d45f2c97a85ca22b98988a9fd08087
+index 0000000000000000000000000000000000000000..e1256f0bfd89d3fb16e47112648523ee6c69c649
 --- /dev/null
 +++ b/apps/web/src/components/chat/useContextReport.ts
-@@ -0,0 +1,93 @@
+@@ -0,0 +1,97 @@
 +import { executeAtomQuery } from "@t3tools/client-runtime/state/runtime";
 +import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 +import * as Schema from "effect/Schema";
@@ -17598,6 +17763,8 @@ index 0000000000000000000000000000000000000000..4b9dc10737d45f2c97a85ca22b98988a
 +
 +/** One read per chat, of 1 MB at most: what it is about does not change after the first answer. */
 +const estimates = new Map<string, Promise<string | null>>();
++/** The same answers once they are in: a card that opens again draws its list at once. */
++const answers = new Map<string, string>();
 +
 +/**
 + * The estimate from the chat's session file, for a chat without its own reply to `/context`. A
@@ -17615,14 +17782,16 @@ index 0000000000000000000000000000000000000000..4b9dc10737d45f2c97a85ca22b98988a
 +    const read = estimates.get(key) ?? readContextEstimate(JSON.parse(key)).catch(() => null);
 +    estimates.set(key, read);
 +    void read.then((report) => {
-+      if (report === null) estimates.delete(key);
-+      else if (current) setEstimate({ key, report });
++      if (report === null) return void estimates.delete(key);
++      answers.set(key, report);
++      if (current) setEstimate({ key, report });
 +    });
 +    return () => {
 +      current = false;
 +    };
 +  }, [key, updatedAt]);
-+  return estimate !== null && estimate.key === key ? estimate.report : null;
++  if (key === null) return null;
++  return estimate?.key === key ? estimate.report : (answers.get(key) ?? null);
 +}
 diff --git a/apps/web/src/components/chat/useDraftHeroLayoutTransition.ts b/apps/web/src/components/chat/useDraftHeroLayoutTransition.ts
 index adecfc68a4b86c71c99056efc615eed3393efd2d..92e48233def5c5744a5197afb61ec2f5750288d7 100644
@@ -22003,10 +22172,10 @@ index 0000000000000000000000000000000000000000..31a8cd8655fc8ac48b2f07886863f8cd
 +}
 diff --git a/apps/web/src/components/quiet/usagePanel.browser.test.tsx b/apps/web/src/components/quiet/usagePanel.browser.test.tsx
 new file mode 100644
-index 0000000000000000000000000000000000000000..291564ccf0131d28011521fd75c33fd51dd20423
+index 0000000000000000000000000000000000000000..2b86ed56d42861baecd9f43c81e83a97260af661
 --- /dev/null
 +++ b/apps/web/src/components/quiet/usagePanel.browser.test.tsx
-@@ -0,0 +1,112 @@
+@@ -0,0 +1,166 @@
 +import "~/index.css";
 +
 +import { ChevronDownIcon, CpuIcon } from "lucide-react";
@@ -22021,6 +22190,25 @@ index 0000000000000000000000000000000000000000..291564ccf0131d28011521fd75c33fd5
 +  THREAD_DETAILS_PANEL_ICON_CLASS,
 +  THREAD_DETAILS_PANEL_NESTED_CLASS,
 +} from "../chat/threadDetailsPanelStyles";
++
++vi.mock("@t3tools/client-runtime/state/runtime", async (importOriginal) => ({
++  ...(await importOriginal<object>()),
++  executeAtomQuery: async () => ({
++    _tag: "Success",
++    value: {
++      exists: true,
++      contents: [
++        {
++          type: "api-request-shape",
++          shape: { system: "s".repeat(2_700), tools: [{ name: "Read" }] },
++        },
++        { type: "assistant", message: { usage: { input_tokens: 1_000 } } },
++      ]
++        .map((record) => JSON.stringify(record))
++        .join("\n"),
++    },
++  }),
++}));
 +
 +beforeEach(() => localStorage.clear());
 +
@@ -22118,6 +22306,41 @@ index 0000000000000000000000000000000000000000..291564ccf0131d28011521fd75c33fd5
 +  await page.getByRole("button", { name: /^Context: 18% used/ }).click();
 +  await page.getByRole("button", { name: /Run \/context/ }).click();
 +  expect(request).toHaveBeenCalledOnce();
++});
++
++it("draws the estimated list at once when the card opens again", async () => {
++  const estimated = (
++    <ThreadDetailsContext
++      session={
++        {
++          environmentId: "mac",
++          driver: "claudeAgent",
++          nativeId: "00000000-0000-4000-8000-000000000001",
++          cwd: "/work",
++          homePath: "",
++        } as Parameters<typeof ThreadDetailsContext>[0]["session"]
++      }
++      usage={
++        { usedTokens: 73_000, maxTokens: 400_000, updatedAt: "" } as Parameters<
++          typeof ThreadDetailsContext
++        >[0]["usage"]
++      }
++    />
++  );
++  {
++    await using _screen = await render(estimated);
++    await expect.element(page.getByText("System prompt")).toBeVisible();
++  }
++  const folded: string[] = [];
++  const watch = new MutationObserver(() => {
++    const button = document.querySelector("button[aria-expanded]");
++    if (button) folded.push(button.getAttribute("aria-expanded")!);
++  });
++  watch.observe(document.body, { childList: true, subtree: true, attributes: true });
++  await using _screen = await render(estimated);
++  await expect.element(page.getByText("System prompt")).toBeVisible();
++  watch.disconnect();
++  expect(new Set(folded)).toEqual(new Set(["true"]));
 +});
 diff --git a/apps/web/src/components/quiet/useInitialSelection.ts b/apps/web/src/components/quiet/useInitialSelection.ts
 new file mode 100644
@@ -26501,7 +26724,7 @@ index 0000000000000000000000000000000000000000..971fdbb05ca43004d10f2ea24bf86c1f
 +  return useLocalStorage("t3.sidebar.view", "project", SidebarView);
 +}
 diff --git a/apps/web/src/index.css b/apps/web/src/index.css
-index 318598b51652cd465d9bee1590bbf90203c74a4e..20e724892494616bd548244c4214f7b9755158a2 100644
+index 318598b51652cd465d9bee1590bbf90203c74a4e..01738bfa12a4648566dec64ad2362df1a164c2cd 100644
 --- a/apps/web/src/index.css
 +++ b/apps/web/src/index.css
 @@ -233,6 +233,10 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
@@ -26614,7 +26837,7 @@ index 318598b51652cd465d9bee1590bbf90203c74a4e..20e724892494616bd548244c4214f7b9
 +}
 +
 +/* The dictation pill keeps its place above the composer: the arrow goes over it. */
-+div:has(~ [data-chat-composer-overlay] [data-chat-composer-dictation-pill]) .scroll-arrow {
++[data-dictating] .scroll-arrow {
 +  translate: 0 -38px;
 +}
 +
@@ -26728,7 +26951,7 @@ index 318598b51652cd465d9bee1590bbf90203c74a4e..20e724892494616bd548244c4214f7b9
  /* Paragraphs and code blocks arrive in chunks while a response streams. Fade
     each new block in so the chunk does not pop. @starting-style only applies
     when an element is first inserted, and ChatMarkdown leaves data-streaming off
-@@ -3007,3 +3178,491 @@ code {
+@@ -3007,3 +3178,488 @@ code {
  .messages-timeline-scroll:focus-visible {
    outline: none;
  }
@@ -26859,8 +27082,8 @@ index 318598b51652cd465d9bee1590bbf90203c74a4e..20e724892494616bd548244c4214f7b9
 +}
 +@container composer-surface (max-width: 18rem) {
 +  [data-chat-composer-controls]
-+    :has(> [data-chat-provider-model-picker-icon])
-+    > [data-chat-provider-model-picker-label],
++    [data-chat-provider-model-picker-icon]
++    ~ [data-chat-provider-model-picker-label],
 +  [data-chat-composer-controls]
 +    [data-chat-provider-model-picker]:has([data-composer-effort-icon], [data-composer-effort-glyph])
 +    [data-chat-provider-model-picker-icon].contents {
@@ -26951,15 +27174,8 @@ index 318598b51652cd465d9bee1590bbf90203c74a4e..20e724892494616bd548244c4214f7b9
 +  }
 +}
 +
-+/* A row button already has its label: the thread's card fades while it is targeted. */
-+body:has([data-row-action]:hover) [data-slot="tooltip-popup"] {
-+  opacity: 0;
-+  pointer-events: none;
-+}
-+
-+/* Same thing below the composer, while the labels are shown. */
-+body:has(.composer-context-tray:not([data-compact]) button[data-composer-context-control]:hover)
-+  [data-slot="tooltip-popup"] {
++/* The controls below the composer already have their label (see ComposerSurface). */
++body[data-context-hover] [data-slot="tooltip-popup"] {
 +  opacity: 0;
 +  pointer-events: none;
 +}
@@ -27182,13 +27398,17 @@ index 318598b51652cd465d9bee1590bbf90203c74a4e..20e724892494616bd548244c4214f7b9
 +}
 +
 +/* Quiet: the conversation slides to its place while the card appears or leaves. */
-+@property --chat-lane-inset-end {
-+  syntax: "<length-percentage>";
-+  inherits: true;
-+  initial-value: 0px;
-+}
++/* On the boxes that read the inset: animating the variable itself restyles the whole chat on every frame. */
 +[data-chat-canvas][data-lane-moving] {
-+  transition: --chat-lane-inset-end var(--panel-animation-duration) var(--ease-glide);
++  & :is(.chat-composer-lane, .messages-timeline-scroll) {
++    transition: padding-inline-end var(--panel-animation-duration) var(--ease-glide);
++  }
++  & :is(.chat-scroll-to-bottom, .chat-banner-lane) {
++    transition: inset-inline-end var(--panel-animation-duration) var(--ease-glide);
++  }
++  & .timeline-minimap-lane {
++    transition: left var(--panel-animation-duration) var(--ease-glide);
++  }
 +}
 +
 +/* Quiet: reduced motion, large surfaces keep the fade without moving. */
