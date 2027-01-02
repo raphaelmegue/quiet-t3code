@@ -2,7 +2,7 @@
 
 A calmer interface for [T3 Code](https://github.com/pingdotgg/t3code), without a fork: the official app stays installed and keeps updating as usual. This repo only builds its interface, at the same version, with:
 
-- **a redesign**: sidebar with sub-chats, panels, composer, model menu, context, motion, phone layout;
+- **a redesign**: sidebar with sub-chats and routines, panels, composer, model menu, context, motion, phone layout;
 - **a theme**, for colors and corner radii.
 
 ![The Quiet interface](docs/quiet.png)
@@ -48,7 +48,7 @@ If it says "Quiet does not apply", this repo isn't ready for that version yet: T
 
 ## Go back
 
-Open **View → Restore Bundled Frontend**, then pick another theme in **Settings → Appearance**. If you turned on automatic updates, run `./watch.sh off` and delete the routines. You can then delete the folder. The theme file is `~/.t3/userdata/themes/quiet.json`.
+Open **View → Restore Bundled Frontend**, then pick another theme in **Settings → Appearance**. If you turned on automatic updates, run `./watch.sh off` and delete the routines. If you turned on [Claude cloud routines](#claude-cloud-routines), turn off **Check once a day** first: the checks are T3 Code routines, and would go on without Quiet. You can then delete the folder. The theme file is `~/.t3/userdata/themes/quiet.json`.
 
 ## Change Quiet
 
@@ -73,6 +73,12 @@ VITE_QUIET_IGNORED_LINES='^Reminder:'
 ### Sub-chats
 
 The sidebar nests the chats an agent started under the chat that started them. To gather other chats the same way, put them in a group whose name starts with 🎛️.
+
+### Claude cloud routines
+
+The **Routines** tab can also list the routines that run on claude.ai. This is off until you choose **Show Claude cloud routines**, then **Check once a day**. It needs Claude Code 2.1.358 or later.
+
+Quiet then adds one routine per Claude account to T3 Code. Once a day, it asks Claude for the list, on its smallest model, which uses a little of your plan. It runs in a folder of its own, where Claude can only read that list.
 
 ### Adapt Quiet to a new version
 
