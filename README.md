@@ -25,7 +25,7 @@ You need a Mac, T3 Code (Beta) opened at least once, `git`, `jq` and 5 GB of fre
    ./install.sh
    ```
 
-   Not on the version above? Before `./install.sh`, run `git checkout vX.Y.Z` with your T3 Code version. `git tag` lists the supported ones; if yours is older than all of them, update T3 Code.
+   Not on the version above? Before `./install.sh`, run `git checkout vX.Y.Z` with your T3 Code version. `git tag` lists the supported ones: if yours has several, such as `v0.1.18` and `v0.1.18-2`, take the highest. If yours is older than all of them, update T3 Code.
 
 2. In T3 Code, open **View → Use Custom Frontend…** and choose the new `dist` folder in `~/quiet-t3code`.
 3. In **Settings → Appearance**, choose the **Quiet** theme.
@@ -85,6 +85,19 @@ The sidebar nests the chats an agent started under the chat that started them. T
 ### Versions
 
 Each tag has the number of the T3 Code version it was tested with: `v0.1.18`. A later change to Quiet for the same version adds a number: `v0.1.18-2`, then `v0.1.18-3`. A tag is only made once the tests pass, and never moves.
+
+### Release notes
+
+Every tag has them. They are written in the tag's message, and GitHub publishes them as a [release](https://github.com/raphaelmegue/quiet-t3code/releases) once the tag is pushed. The first line is the title. After an empty line come a few short points: what changes for someone using Quiet, then anything they have to do.
+
+```bash
+git tag -a v0.1.18-3 --cleanup=whitespace -F - <<'EOF'
+Quiet for T3 Code v0.1.18 (3)
+
+- The sidebar remembers its width.
+- Fixed: the model menu no longer closes by itself.
+EOF
+```
 
 ## What's inside
 

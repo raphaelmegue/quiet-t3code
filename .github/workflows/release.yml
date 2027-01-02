@@ -1,0 +1,22 @@
+# Publishes a GitHub release for each version tag. Its title and notes are the tag's message.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          sha="$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq 'select(.object.type == "tag").object.sha')"
+          [ -n "$sha" ] || { echo "$TAG has no message: use git tag -a."; exit 1; }
+          gh api "repos/$GH_REPO/git/tags/$sha" --jq .message > message.txt
+          tail -n +2 message.txt | sed '/./,$!d' > notes.md
+          [ -s notes.md ] || { echo "$TAG has no release notes."; exit 1; }
+          gh release create "$TAG" --verify-tag --title "$(head -1 message.txt)" --notes-file notes.md

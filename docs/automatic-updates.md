@@ -28,7 +28,7 @@ T3 Code starts ─▶ watch.sh ─▶ webhook 1 ─▶ ROUTINE.md: rebuild, test
 
 > Following this repo automatically means running what it publishes without reading it first, with everything T3 Code can do on your Mac. To review each change, [update by hand](../README.md#update) instead.
 
-For your own copy, fork the repo on GitHub, then install Quiet from your fork. Already installed from here? Run `git remote set-url origin https://github.com/<you>/quiet-t3code.git` in the folder. `git push` must work from that folder without asking for a password. Later changes made here don't reach your copy by themselves.
+For your own copy, fork the repo on GitHub, then install Quiet from your fork. Already installed from here? Run `git remote set-url origin https://github.com/<you>/quiet-t3code.git` in the folder. `git push` must work from that folder without asking for a password. Later changes made here don't reach your copy by themselves. GitHub turns off Actions in a fork: enable them in its **Actions** tab, so each new tag gets its release notes.
 
 ## Set it up
 

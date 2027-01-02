@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run before every push: refuses if a commit not on GitHub yet holds something private.
+# Run before every push: refuses if a commit or a tag not on GitHub yet holds something private.
 # It looks for your home folder, full name, email and webhook URLs, and for the words
 # listed in private.txt, whole words, one per line (Git ignores that file).
 set -euo pipefail
@@ -22,8 +22,11 @@ git fetch --quiet origin main
     $found{$file} = 1 if /$private/;
   }
   close $log or die "git log failed\n";
+  open my $tags, "-|:utf8", qw(git for-each-ref refs/tags --no-merged origin/main), "--format=%(taggername) %(taggeremail) %(contents)" or die;
+  while (<$tags>) { $found{"tag message"} = 1 if /$private/ }
+  close $tags or die "git for-each-ref failed\n";
   exit 0 unless %found;
   print STDERR "Private text, do not push. Found in:\n", map { "  $_\n" } sort keys %found;
   exit 1;
 '
-echo "Nothing private in the commits to push."
+echo "Nothing private in what you are about to push."
